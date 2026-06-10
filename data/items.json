@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1",
+    "name": "Vintage Arcade Cabinet",
+    "brand": "RetroArcade Co.",
+    "category": "Gaming",
+    "value": 1250,
+    "purchaseDate": "2025-04-12",
+    "status": "Owned",
+    "condition": "Excellent",
+    "description": "Custom wood-crafted retro arcade cabinet loaded with over 60 classic games. Features responsive sanwa buttons and joysticks with beautiful retro side-art.",
+    "image": "assets/images/arcade.png"
+  },
+  {
+    "id": "2",
+    "name": "Retro Neon 'Man Cave' Sign",
+    "brand": "NeonArt Studio",
+    "category": "Decor",
+    "value": 180,
+    "purchaseDate": "2025-09-05",
+    "status": "Owned",
+    "condition": "Good",
+    "description": "Vibrant custom neon LED sign illuminating warm amber and teal hues. Adds that authentic bar/lounge vibe to the room.",
+    "image": "assets/images/neon_sign.png"
+  },
+  {
+    "id": "3",
+    "name": "Premium Leather Recliner Sofa",
+    "brand": "ComfortLux Furnishings",
+    "category": "Furniture",
+    "value": 890,
+    "purchaseDate": "2026-01-20",
+    "status": "Owned",
+    "condition": "Like New",
+    "description": "Ergonomic top-grain brown leather recliner with built-in warming massage, dual cup holders, and hidden armrest storage.",
+    "image": "assets/images/recliner.png"
+  },
+  {
+    "id": "4",
+    "name": "Marshall Vintage Mini Fridge",
+    "brand": "Marshall Acoustics",
+    "category": "Bar & Beverages",
+    "value": 420,
+    "purchaseDate": "2025-11-15",
+    "status": "Owned",
+    "condition": "Excellent",
+    "description": "An officially licensed Marshall Amp mini fridge. Features authentic amp parts including logo, fret cloth, and control knobs that go to 11.",
+    "image": "assets/images/mini_fridge.png"
+  },
+  {
+    "id": "5",
+    "name": "Fender Stratocaster Sunburst",
+    "brand": "Fender Guitars",
+    "category": "Music",
+    "value": 950,
+    "purchaseDate": "2026-02-10",
+    "status": "Wishlist",
+    "condition": "New",
+    "description": "Classic Fender Stratocaster electric guitar in a beautiful sunburst colorway, planned for wall-mounting as both a musical instrument and premium wall art.",
+    "image": "assets/images/guitar.png"
+  }
+]
