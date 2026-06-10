@@ -3,6 +3,7 @@
 
 const AUTH_KEY = "mancave_auth_token";
 const DATA_KEY = "mancave_items_data";
+const PASS_KEY = "mancave_admin_password";
 
 // Default Categories
 const CATEGORIES = ["All", "Gaming", "Decor", "Furniture", "Bar & Beverages", "Music", "Electronics", "Other"];
@@ -46,8 +47,9 @@ function initAuth() {
       e.preventDefault();
       const username = document.getElementById("username").value.trim();
       const password = document.getElementById("password").value;
+      const currentPassword = localStorage.getItem(PASS_KEY) || "bismillah";
 
-      if (username === "admin" && password === "bismillah") {
+      if (username === "admin" && password === currentPassword) {
         sessionStorage.setItem(AUTH_KEY, "true");
         loginError.classList.add("d-none");
         
@@ -291,14 +293,14 @@ function renderItemsGrid() {
     
     col.innerHTML = `
       <div class="mancave-card">
-        <div class="card-img-wrapper">
+        <div class="card-img-wrapper" onclick="openItemDetailModal('${item.id}')" style="cursor: pointer;">
           <img src="${imageSrc}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=500&q=80'">
           <span class="card-badge-cat">${item.category}</span>
           <span class="card-badge-status ${item.status.toLowerCase()}">${item.status}</span>
         </div>
         <div class="card-body-custom">
           <div class="card-brand">${item.brand || "Unbranded"}</div>
-          <h4 class="card-title-custom">${item.name}</h4>
+          <h4 class="card-title-custom" onclick="openItemDetailModal('${item.id}')" style="cursor: pointer;">${item.name}</h4>
           <p class="card-desc" title="${item.description}">${item.description || "No description provided."}</p>
           
           <div class="card-details-row">
@@ -600,3 +602,119 @@ function showToast(message, type = "info") {
     toast.classList.remove("show");
   }, 3000);
 }
+
+// ==========================================
+// Change Password System
+// ==========================================
+window.openChangePasswordModal = (e) => {
+  if (e) e.preventDefault();
+  
+  const form = document.getElementById("change-password-form");
+  if (form) form.reset();
+  
+  const errDiv = document.getElementById("change-password-error");
+  if (errDiv) errDiv.classList.add("d-none");
+
+  const myModal = new bootstrap.Modal(document.getElementById('changePasswordModal'));
+  myModal.show();
+};
+
+const changePasswordForm = document.getElementById("change-password-form");
+if (changePasswordForm) {
+  changePasswordForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const oldPassword = document.getElementById("old-password").value;
+    const newPassword = document.getElementById("new-password").value;
+    const confirmPassword = document.getElementById("confirm-password").value;
+    const errDiv = document.getElementById("change-password-error");
+
+    const currentPassword = localStorage.getItem(PASS_KEY) || "bismillah";
+
+    if (oldPassword !== currentPassword) {
+      errDiv.textContent = "Old password is incorrect!";
+      errDiv.classList.remove("d-none");
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      errDiv.textContent = "New password confirmation does not match!";
+      errDiv.classList.remove("d-none");
+      return;
+    }
+
+    if (newPassword.length < 4) {
+      errDiv.textContent = "New password must be at least 4 characters long!";
+      errDiv.classList.remove("d-none");
+      return;
+    }
+
+    localStorage.setItem(PASS_KEY, newPassword);
+    errDiv.classList.add("d-none");
+    showToast("Password updated successfully!", "success");
+
+    // Hide Modal
+    const modalEl = document.getElementById('changePasswordModal');
+    const modalInstance = bootstrap.Modal.getInstance(modalEl);
+    if (modalInstance) {
+      modalInstance.hide();
+    }
+  });
+}
+
+// ==========================================
+// Item Detail Modal System
+// ==========================================
+window.openItemDetailModal = (id) => {
+  const item = items.find(i => i.id === id);
+  if (!item) return;
+
+  const detailImage = document.getElementById("detail-image");
+  const detailBrand = document.getElementById("detail-brand");
+  const detailName = document.getElementById("detail-name");
+  const detailStatus = document.getElementById("detail-status");
+  const detailCondition = document.getElementById("detail-condition");
+  const detailCategory = document.getElementById("detail-category");
+  const detailValue = document.getElementById("detail-value");
+  const detailDesc = document.getElementById("detail-desc");
+  const detailDate = document.getElementById("detail-date");
+
+  const imageSrc = item.image || "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=500&q=80";
+
+  if (detailImage) {
+    detailImage.src = imageSrc;
+    detailImage.alt = item.name;
+  }
+  if (detailBrand) detailBrand.textContent = item.brand || "Unbranded";
+  if (detailName) detailName.textContent = item.name;
+  
+  if (detailStatus) {
+    detailStatus.textContent = item.status;
+    detailStatus.className = `fw-bold ${item.status === "Owned" ? "text-success" : "text-primary"}`;
+  }
+  if (detailCondition) detailCondition.textContent = item.condition;
+  if (detailCategory) detailCategory.textContent = item.category;
+  if (detailValue) detailValue.textContent = `$${(parseFloat(item.value) || 0).toLocaleString("en-US")}`;
+  if (detailDesc) detailDesc.textContent = item.description || "No description provided.";
+  if (detailDate) detailDate.textContent = item.purchaseDate || "N/A";
+
+  // Bind Edit button inside Detail modal
+  const btnDetailEdit = document.getElementById("btn-detail-edit");
+  if (btnDetailEdit) {
+    btnDetailEdit.onclick = () => {
+      // Close detail modal
+      const detailModalEl = document.getElementById('itemDetailModal');
+      const detailModalInstance = bootstrap.Modal.getInstance(detailModalEl);
+      if (detailModalInstance) {
+        detailModalInstance.hide();
+      }
+      
+      // Delay opening edit modal slightly to let animations complete cleanly
+      setTimeout(() => {
+        openEditItemModal(item.id);
+      }, 350);
+    };
+  }
+
+  const detailModal = new bootstrap.Modal(document.getElementById('itemDetailModal'));
+  detailModal.show();
+};

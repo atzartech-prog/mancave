@@ -63,16 +63,20 @@
           <a class="navbar-brand navbar-brand-custom" href="#">MAN<span>CAVE</span></a>
           
           <div class="d-flex align-items-center ms-auto">
-            <div class="user-profile me-3 d-none d-md-flex">
-              <div class="user-avatar" id="avatar-circle">A</div>
-              <div class="text-start">
-                <div class="fw-bold lh-1 small text-dark">Administrator</div>
-                <span class="text-muted small" style="font-size: 0.75rem;">Premium Member</span>
-              </div>
+            <div class="dropdown">
+              <button class="btn btn-link nav-link dropdown-toggle d-flex align-items-center gap-2 text-decoration-none" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                <div class="user-avatar" id="avatar-circle">A</div>
+                <div class="text-start d-none d-md-block">
+                  <div class="fw-bold lh-1 small text-dark">Administrator</div>
+                  <span class="text-muted small" style="font-size: 0.75rem;">Premium Member</span>
+                </div>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end rounded-3 shadow border-light" aria-labelledby="profileDropdown">
+                <li><a class="dropdown-item fw-semibold" href="#" onclick="openChangePasswordModal(event)">🔑 Ganti Password</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger fw-semibold" href="#" id="logout-btn">🚪 Sign Out</a></li>
+              </ul>
             </div>
-            <a href="#" id="logout-btn" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-bold">
-              Sign Out
-            </a>
           </div>
         </div>
       </nav>
@@ -304,6 +308,102 @@
           <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Keep Item</button>
           <button type="button" class="btn btn-danger rounded-pill px-4" id="btn-confirm-delete">Delete Item</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Item Modal -->
+  <div class="modal fade" id="itemDetailModal" tabindex="-1" aria-labelledby="itemDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-content-custom">
+        <div class="modal-header modal-header-custom">
+          <h3 class="modal-title modal-title-custom" id="itemDetailModalLabel">Collectible Detail</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body modal-body-custom">
+          <div class="row g-4">
+            <div class="col-12 col-md-5 text-center">
+              <img id="detail-image" src="" alt="" class="img-fluid rounded-4 shadow-sm w-100" style="object-fit: cover; max-height: 350px;">
+            </div>
+            <div class="col-12 col-md-7">
+              <div id="detail-brand" class="card-brand mb-1">BRAND</div>
+              <h2 id="detail-name" class="fw-bold text-dark mb-3">Item Name</h2>
+              
+              <div class="row mb-4 g-2">
+                <div class="col-6">
+                  <div class="p-2 border rounded-3 bg-light text-center">
+                    <span class="d-block text-muted small">Status</span>
+                    <span id="detail-status" class="fw-bold">Owned</span>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="p-2 border rounded-3 bg-light text-center">
+                    <span class="d-block text-muted small">Condition</span>
+                    <span id="detail-condition" class="fw-bold">Excellent</span>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="p-2 border rounded-3 bg-light text-center">
+                    <span class="d-block text-muted small">Category</span>
+                    <span id="detail-category" class="fw-bold">Gaming</span>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="p-2 border rounded-3 bg-light text-center">
+                    <span class="d-block text-muted small">Est. Value</span>
+                    <span id="detail-value" class="fw-bold text-primary">$1,250</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <span class="text-muted d-block small fw-bold mb-1">Description</span>
+                <p id="detail-desc" class="text-dark" style="white-space: pre-line; line-height: 1.5;">Item description here.</p>
+              </div>
+
+              <div class="text-muted small">
+                📅 Tanggal Diperoleh: <span id="detail-date">2025-04-12</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer modal-footer-custom">
+          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary rounded-pill px-4" id="btn-detail-edit">Edit Item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-content-custom">
+        <div class="modal-header modal-header-custom">
+          <h3 class="modal-title modal-title-custom" id="changePasswordModalLabel">Change Password</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="change-password-form">
+          <div class="modal-body modal-body-custom">
+            <div class="mb-3">
+              <label for="old-password" class="form-label fw-semibold">Old Password</label>
+              <input type="password" class="form-control rounded-3" id="old-password" required autocomplete="current-password">
+            </div>
+            <div class="mb-3">
+              <label for="new-password" class="form-label fw-semibold">New Password</label>
+              <input type="password" class="form-control rounded-3" id="new-password" required autocomplete="new-password">
+            </div>
+            <div class="mb-3">
+              <label for="confirm-password" class="form-label fw-semibold">Confirm New Password</label>
+              <input type="password" class="form-control rounded-3" id="confirm-password" required autocomplete="new-password">
+            </div>
+            <div id="change-password-error" class="alert alert-danger d-none py-2 px-3 small" role="alert"></div>
+          </div>
+          <div class="modal-footer modal-footer-custom">
+            <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary rounded-pill px-4">Update Password</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
